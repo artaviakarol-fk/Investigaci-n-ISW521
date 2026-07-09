@@ -1,7 +1,6 @@
 <script>
   import { cart } from './cart.svelte.js';
   import CartItem from './CartItem.svelte';
-  import UpdateLog from './UpdateLog.svelte';
 
   let errorMessage = $state('');
 
@@ -59,8 +58,6 @@
     <p>Impuesto: ₡{cart.tax.toLocaleString('es-CR')}</p>
     <p class="total">Total: ₡{cart.total.toLocaleString('es-CR')}</p>
   </div>
-
-  <UpdateLog />
 </section>
 
 <style>
