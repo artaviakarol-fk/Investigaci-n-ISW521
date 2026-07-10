@@ -49,21 +49,63 @@
 <style>
   .cart-item {
     display: grid;
-    grid-template-columns: 1fr auto 4.5rem auto;
+    grid-template-columns: 1fr auto 4rem auto;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #eee;
+    gap: 0.9rem;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 150ms ease;
   }
+
+  .cart-item:last-child {
+    border-bottom: none;
+  }
+
+  .cart-item:hover {
+    background: var(--surface);
+  }
+
+  .name {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .price {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
   .quantity {
     width: 100%;
-    padding: 0.25rem;
+    padding: 0.3rem 0.4rem;
+    text-align: center;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: var(--font-mono);
   }
+
+  .quantity:focus-visible {
+    border-color: var(--amber);
+  }
+
   .remove {
-    background: none;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    background: transparent;
     border: none;
-    color: #b91c1c;
+    border-radius: 999px;
+    color: var(--muted);
     cursor: pointer;
-    font-size: 1rem;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .remove:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--danger);
   }
 </style>

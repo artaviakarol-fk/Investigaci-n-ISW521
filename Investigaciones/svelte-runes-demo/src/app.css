@@ -1,13 +1,65 @@
+/* ---------------------------------------------------------------------
+   Sistema de diseno de la demo, inspirado en el propio tema de Svelte:
+   un compilador que convierte codigo en "circuitos" de DOM que se
+   actualizan directamente. Paleta: tinta oscura + la naranja de marca
+   de Svelte como unico acento, sin depender de fuentes externas (la
+   demo debe verse igual con o sin internet el dia de la presentacion).
+   --------------------------------------------------------------------- */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+
+  --bg: #12141c;
+  --surface: #1b1e2a;
+  --surface-raised: #232640;
+  --border: #2c2f42;
+
+  --primary: #ff3e00;
+  --primary-dark: #cc3200;
+  --amber: #ffb86b;
+
+  --text: #f2ede6;
+  --muted: #8b93a7;
+
+  --success: #22c55e;
+  --danger: #ef4444;
+  --danger-bg: #2a1518;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo,
+    Consolas, monospace;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #fafafa;
-  color: #1a1a1a;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% -10%, rgba(255, 62, 0, 0.14), transparent 42%),
+    radial-gradient(circle at 85% 110%, rgba(255, 184, 107, 0.08), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
 }
 
-input {
+input,
+button {
   font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
 }
