@@ -1,13 +1,3 @@
-// ---------------------------------------------------------------------------
-// Estado reactivo compartido, fuera de cualquier componente.
-//
-// Esto es el punto que mas distingue a Svelte 5 de React: las runas ($state,
-// $derived) funcionan en cualquier archivo con extension .svelte.js porque el
-// COMPILADOR de Svelte procesa ese archivo igual que un .svelte. No se
-// necesita un Context Provider, un custom hook ni una libreria externa
-// (Zustand, Redux) solo para compartir estado entre componentes: es
-// JavaScript normal importado con `import`.
-// ---------------------------------------------------------------------------
 
 /**
  * @typedef {Object} CartItem
@@ -19,28 +9,20 @@
 
 /** @type {CartItem[]} */
 let items = $state([
-  { id: 1, name: 'Teclado mecanico', price: 45000, quantity: 1 },
+  { id: 1, name: 'Teclado mecanico', price: 45000, quantity: 0 },
   { id: 2, name: 'Mouse inalambrico', price: 18000, quantity: 2 },
 ]);
 
-// Variable candidata ideal para que el docente pida modificarla en vivo
-// (por ejemplo: "cambien el IVA a 8%" o "agreguen un descuento").
 let taxRate = $state(0.13);
 
 // $derived recalcula automaticamente solo cuando `items` o `taxRate` cambian.
-// No hay un array de dependencias que declarar a mano (a diferencia de
-// useMemo/useEffect en React): el compilador detecta las lecturas reactivas.
 let subtotal = $derived(
   items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 );
 let tax = $derived(subtotal * taxRate);
 let total = $derived(subtotal + tax);
 
-/**
- * API publica del carrito. Se exponen getters (no las variables crudas) para
- * que el estado solo pueda mutarse a traves de metodos explicitos y
- * validados, igual que se protegeria el estado interno de una clase.
- */
+
 export const cart = {
   get items() {
     return items;

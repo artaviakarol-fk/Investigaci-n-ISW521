@@ -1,10 +1,4 @@
-/* ---------------------------------------------------------------------
-   Sistema de diseno de la demo, inspirado en el propio tema de Svelte:
-   un compilador que convierte codigo en "circuitos" de DOM que se
-   actualizan directamente. Paleta: tinta oscura + la naranja de marca
-   de Svelte como unico acento, sin depender de fuentes externas (la
-   demo debe verse igual con o sin internet el dia de la presentacion).
-   --------------------------------------------------------------------- */
+
 :root {
   color-scheme: dark;
 

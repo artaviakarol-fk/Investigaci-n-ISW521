@@ -11,13 +11,7 @@
    */
   let { item, onRemove, onQuantityChange } = $props();
 
-  // Nota importante: un <input type="number"> con un `value={...}` de una
-  // sola via (sin bind:) no queda sincronizado de forma confiable con el
-  // DOM real, porque el navegador maneja el valor del input como string.
-  // La forma correcta y documentada por Svelte es `bind:value`, que ademas
-  // coacciona automaticamente el resultado a numero. Usamos la variante de
-  // "function bindings" (getter, setter) de Svelte 5 para poder validar en
-  // `onQuantityChange` antes de aceptar el cambio.
+
 </script>
 
 <li class="cart-item">

@@ -46,8 +46,6 @@
     overflow: hidden;
   }
 
-  /* Barra de acento: el unico "riesgo" visual de la demo, a proposito
-     de que sea lo unico llamativo y todo el resto se mantenga sobrio. */
   .accent-bar {
     height: 4px;
     background: linear-gradient(90deg, var(--primary), var(--amber));
